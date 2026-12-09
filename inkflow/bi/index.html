@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tattoo BI</title>
+<meta name="claude:search" content="Free profitability diagnostic for independent tattoo artists, in French, Chinese and English. Enter monthly revenue, hours, costs and way of working to see the real hourly rate, where the money goes, and a comparison of chair rental, commission and own studio. Ivory paper and engraved serif style, like an old ledger.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Pinyon+Script&family=Noto+Serif+SC:wght@400;600&display=swap">
+<style>
+/* Hypnum Paris style: ivory paper, ink, verdigris and gold; engraved serif, small-caps labels, thin rules, square corners */
+:root {
+  --paper: #F8F3E9; --deep: #EADFC9; --card: #FBF8F1;
+  --ink: #231D17; --muted: #7A6E62; --soft: rgba(35,29,23,.18); --rule: #231D17;
+  --verdigris: #5E7A68; --verdigris-deep: #455A4E; --gold: #A9895B; --wine: #8A3B2E;
+  --good: #455A4E; --good-soft: #E1E8E0; --warn: #8A6A3B; --warn-soft: #F1E6CF; --bad: #8A3B2E; --bad-soft: #F2E0DA;
+  --seg1: #8A3B2E; --seg2: #231D17; --seg3: #A9895B; --seg4: #B9AE9E; --seg5: #5E7A68;
+  --serif: "IM Fell English", "Noto Serif SC", "Songti SC", Georgia, serif;
+  --sc: "IM Fell English SC", "IM Fell English", "Noto Serif SC", Georgia, serif;
+  --script: "Pinyon Script", "Snell Roundhand", cursive;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #1E1914; --deep: #2A231C; --card: #241E18; --ink: #EFE6D6; --muted: #A39582; --soft: rgba(239,230,214,.2); --rule: #EFE6D6;
+  --verdigris: #8FAE99; --verdigris-deep: #A9C4B1; --gold: #C9A877; --wine: #D98472;
+  --good: #A9C4B1; --good-soft: #232C25; --warn: #C9A877; --warn-soft: #2E2619; --bad: #D98472; --bad-soft: #33201B;
+  --seg1: #D98472; --seg2: #EFE6D6; --seg3: #C9A877; --seg4: #6F6457; --seg5: #8FAE99;
+  color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --paper: #1E1914; --deep: #2A231C; --card: #241E18; --ink: #EFE6D6; --muted: #A39582; --soft: rgba(239,230,214,.2); --rule: #EFE6D6;
+  --verdigris: #8FAE99; --verdigris-deep: #A9C4B1; --gold: #C9A877; --wine: #D98472;
+  --good: #A9C4B1; --good-soft: #232C25; --warn: #C9A877; --warn-soft: #2E2619; --bad: #D98472; --bad-soft: #33201B;
+  --seg1: #D98472; --seg2: #EFE6D6; --seg3: #C9A877; --seg4: #6F6457; --seg5: #8FAE99;
+  color-scheme: dark; }
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--serif); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-block: 24px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-bottom: 22px; margin-bottom: 32px; border-bottom: 1px solid var(--soft); }
+.brand { display: flex; align-items: baseline; gap: 12px; min-width: 0; }
+.mark { display: none; }
+.brand h1 { font-family: var(--script); font-weight: 400; font-size: clamp(40px, 6vw, 58px); line-height: 1; margin: 0; }
+.brand h1 em { font-style: normal; font-family: var(--sc); font-size: .42em; letter-spacing: .2em; color: var(--gold); margin-left: 6px; }
+.tagline { flex-basis: 100%; margin: 0; color: var(--muted); font-style: italic; max-width: 70ch; }
+.lang { display: inline-flex; border: 1px solid var(--soft); border-radius: 999px; overflow: hidden; background: var(--card); }
+.lang button { font: 14px var(--serif); background: transparent; color: var(--ink); border: 0; padding: 6px 14px; cursor: pointer; }
+.lang button + button { border-left: 1px solid var(--soft); }
+.lang button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+.grid { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 32px; align-items: start; }
+@media (max-width: 880px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+
+form { background: var(--card); border: 1px solid var(--soft); padding: 26px 22px; display: flex; flex-direction: column; gap: 28px; counter-reset: step; }
+fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+legend { display: flex; align-items: baseline; gap: 10px; font: 13px var(--sc); letter-spacing: .18em; text-transform: uppercase; color: var(--muted); padding: 0; margin-bottom: 14px; }
+legend::before { counter-increment: step; content: counter(step, upper-roman) "."; font: 20px var(--serif); letter-spacing: 0; color: var(--gold); }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) 118px; gap: 12px; align-items: center; }
+.row label { font-size: 15px; }
+.row.wide { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); }
+.row small, .hint { display: block; color: var(--muted); font-size: 13px; font-style: italic; line-height: 1.35; margin-top: 1px; }
+.field { position: relative; }
+.field input, select { width: 100%; font: 17px var(--serif); font-variant-numeric: tabular-nums lining-nums; color: var(--ink); background: var(--paper); border: 1px solid var(--soft); border-radius: 0; padding: 6px 26px 6px 8px; }
+.field input { text-align: right; }
+.field input:hover, select:hover { border-color: var(--ink); }
+.field .unit { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); font: 14px var(--serif); color: var(--muted); pointer-events: none; }
+select { font: 15px var(--serif); padding-right: 8px; cursor: pointer; }
+.modes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.modes label { position: relative; border: 1px solid var(--soft); padding: 10px 6px; text-align: center; font-size: 14px; cursor: pointer; line-height: 1.25; background: var(--paper); }
+.modes input { position: absolute; opacity: 0; pointer-events: none; }
+.modes label:hover { border-color: var(--ink); }
+.modes label:has(input:checked) { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.modes label:has(input:focus-visible) { outline: 2px solid var(--gold); outline-offset: 2px; }
+.row.is-yours label::after { content: attr(data-yours); margin-left: 6px; font: 12px var(--sc); letter-spacing: .1em; color: var(--verdigris-deep); }
+.reset { align-self: flex-start; font: 13px var(--sc); letter-spacing: .16em; text-transform: uppercase; background: transparent; color: var(--ink); border: 0; border-bottom: 1px solid var(--ink); padding: 2px 0; cursor: pointer; }
+.reset:hover { color: var(--verdigris); border-color: var(--verdigris); }
+
+.results { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+.sample { font-size: 14px; font-style: italic; color: var(--warn); background: var(--warn-soft); border: 1px dashed var(--gold); padding: 8px 12px; }
+
+.hook { background: var(--deep); color: var(--ink); border: 1px solid var(--soft); outline: 1px solid var(--soft); outline-offset: 4px; padding: 28px 26px; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px 22px; align-items: end; margin: 4px; }
+.hook .k { font: 12px var(--sc); text-transform: uppercase; letter-spacing: .18em; color: var(--muted); }
+.hook .v { font: clamp(38px, 6vw, 60px) var(--serif); line-height: 1.05; font-variant-numeric: tabular-nums lining-nums; overflow-wrap: anywhere; }
+.hook .s { font-size: 14px; font-style: italic; color: var(--muted); margin-top: 4px; }
+.hook .from .v { text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: var(--gold); color: var(--muted); }
+.hook .arrow { font: 34px var(--serif); color: var(--gold); padding-bottom: 18px; }
+.hook .to .v { color: var(--ink); }
+.hook .v.bad { color: var(--bad); }
+@media (max-width: 560px) { .hook { grid-template-columns: minmax(0, 1fr); } .hook .arrow { display: none; } }
+
+.net { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--soft); padding: 16px 4px; }
+.net .k { font: 13px var(--sc); letter-spacing: .18em; text-transform: uppercase; }
+.net .v { font: clamp(30px, 4vw, 40px) var(--serif); font-variant-numeric: tabular-nums lining-nums; }
+.net .s { flex-basis: 100%; color: var(--muted); font-size: 14px; font-style: italic; }
+.v.bad { color: var(--bad); } .v.good { color: var(--good); }
+
+section.card { background: var(--card); border: 1px solid var(--soft); padding: 22px; min-width: 0; }
+section.card h2 { font: 24px var(--serif); margin: 0 0 16px; text-wrap: balance; }
+.bar { display: flex; height: 22px; border: 1px solid var(--soft); overflow: hidden; background: var(--paper); }
+.bar span { height: 100%; transition: width .35s ease; }
+.bar span + span { border-left: 2px solid var(--card); }
+@media (prefers-reduced-motion: reduce) { .bar span { transition: none; } }
+.legend { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px 22px; }
+.legend li { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; gap: 10px; align-items: center; font-size: 15px; padding: 4px 0; border-bottom: 1px dotted var(--soft); }
+.legend i { width: 12px; height: 12px; }
+.legend b { font-weight: 400; font-variant-numeric: tabular-nums lining-nums; }
+
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums lining-nums; }
+.tablewrap { overflow-x: auto; }
+th, td { text-align: left; padding: 11px 8px; border-bottom: 1px dotted var(--soft); font-size: 15px; }
+tbody tr:last-child td { border-bottom: 0; }
+th { font: 11px var(--sc); color: var(--muted); text-transform: uppercase; letter-spacing: .16em; border-bottom: 1px solid var(--ink); }
+td.num, th.num { text-align: right; white-space: nowrap; }
+.pill { display: inline-block; font: 11px var(--sc); letter-spacing: .1em; padding: 1px 8px; margin-left: 6px; vertical-align: 1px; white-space: nowrap; border: 1px solid currentColor; }
+.pill.yours { color: var(--wine); }
+.pill.best { color: var(--good); background: var(--good-soft); }
+.note { font-size: 14px; font-style: italic; color: var(--muted); margin: 14px 0 0; }
+#o-target { margin: 0; font-size: 17px; }
+
+.recs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; counter-reset: rec; }
+.recs li { position: relative; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 2px 14px; padding: 14px 0; border-top: 1px dotted var(--soft); }
+.recs li:first-child { border-top: 0; padding-top: 2px; }
+.recs li::before { counter-increment: rec; content: counter(rec, lower-roman); grid-row: span 2; font: 32px var(--script); line-height: 1; color: var(--gold); text-align: center; }
+.recs li.bad::before { color: var(--bad); }
+.recs li.good::before { color: var(--verdigris); }
+.recs strong { font-weight: 400; font-size: 17px; }
+.recs p { margin: 0; color: var(--muted); font-size: 15px; }
+footer { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--soft); font-size: 13px; font-style: italic; color: var(--muted); }
+
+/* readability pass: larger sizes, darker secondary text, less italic */
+:root{--muted:#5F5448}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--muted:#C2B5A2}}
+:root[data-theme="dark"]{--muted:#C2B5A2}
+body{font-size:18px;line-height:1.6}
+.tagline{font-size:17px;font-style:normal}
+.lang button{font-size:15px}
+legend{font-size:15px;color:var(--ink);letter-spacing:.14em}
+legend::before{font-size:24px}
+.row{grid-template-columns:minmax(0,1fr) 128px}
+.row label{font-size:17px}
+.row small,.hint{font-size:15px;font-style:normal;color:var(--muted);line-height:1.4}
+.field input,select{font-size:19px;padding:7px 28px 7px 8px}
+.field .unit{font-size:16px}
+.modes label{font-size:16px;padding:12px 6px}
+.reset{font-size:14px}
+.sample{font-size:16px;font-style:normal}
+.hook .k{font-size:14px;color:var(--ink-soft,#4A4038)}
+.hook .s{font-size:16px;font-style:normal}
+.net .k{font-size:15px}
+.net .s{font-size:16px;font-style:normal}
+section.card h2{font-size:28px}
+.legend li{font-size:17px}
+th{font-size:13px;color:var(--ink)}
+th,td{font-size:17px}
+.pill{font-size:12px}
+.note{font-size:16px;font-style:normal}
+#o-target{font-size:19px}
+.recs strong{font-size:20px}
+.recs p{font-size:17px;color:var(--ink-soft,#4A4038)}
+footer{font-size:15px;font-style:normal}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 52 52" aria-hidden="true">
+        <circle cx="26" cy="26" r="24" fill="var(--red)" stroke="var(--ink)" stroke-width="2.5"/>
+        <path d="M14 34 L32 16 L36 20 L18 38 Z" fill="var(--card)" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M32 16 L38 10" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M14 34 L11 41 L18 38" fill="var(--ink)" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>
+      </svg>
+      <h1>Tattoo <em>BI</em></h1>
+    </div>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="fr">FR</button>
+      <button type="button" data-lang="zh">中文</button>
+      <button type="button" data-lang="en">EN</button>
+    </div>
+    <p class="tagline" data-i="tagline"></p>
+  </header>
+
+  <div class="grid">
+    <form id="f" novalidate>
+      <fieldset>
+        <legend data-i="s1"></legend>
+        <div class="row"><label for="rev"><span data-i="rev"></span><small data-i="rev_h"></small></label><div class="field"><input id="rev" type="number" inputmode="decimal" min="0" step="10"><span class="unit">€</span></div></div>
+        <div class="row"><label for="sessions" data-i="sessions"></label><div class="field"><input id="sessions" type="number" inputmode="numeric" min="0" step="1"><span class="unit">#</span></div></div>
+        <div class="row"><label for="hTattoo" data-i="hTattoo"></label><div class="field"><input id="hTattoo" type="number" inputmode="decimal" min="0" step="0.5"><span class="unit">h</span></div></div>
+        <div class="row"><label for="hDraw"><span data-i="hDraw"></span><small data-i="hDraw_h"></small></label><div class="field"><input id="hDraw" type="number" inputmode="decimal" min="0" step="0.5"><span class="unit">h</span></div></div>
+        <div class="row"><label for="hOther"><span data-i="hOther"></span><small data-i="hOther_h"></small></label><div class="field"><input id="hOther" type="number" inputmode="decimal" min="0" step="0.5"><span class="unit">h</span></div></div>
+        <div class="row"><label for="consum"><span data-i="consum"></span><small data-i="consum_h"></small></label><div class="field"><input id="consum" type="number" inputmode="decimal" min="0" step="10"><span class="unit">€</span></div></div>
+      </fieldset>
+
+      <fieldset>
+        <legend data-i="s2"></legend>
+        <div class="modes" role="radiogroup">
+          <label><input type="radio" name="mode" value="poste" id="m-poste"><span data-i="m_poste"></span></label>
+          <label><input type="radio" name="mode" value="comm" id="m-comm"><span data-i="m_comm"></span></label>
+          <label><input type="radio" name="mode" value="studio" id="m-studio"><span data-i="m_studio"></span></label>
+        </div>
+        <p class="hint" data-i="s2_h"></p>
+        <div class="row" data-mode="poste"><label for="rent" data-i="rent"></label><div class="field"><input id="rent" type="number" inputmode="decimal" min="0" step="10"><span class="unit">€</span></div></div>
+        <div class="row" data-mode="comm"><label for="commPct"><span data-i="commPct"></span><small data-i="commPct_h"></small></label><div class="field"><input id="commPct" type="number" inputmode="decimal" min="0" max="100" step="1"><span class="unit">%</span></div></div>
+        <div class="row" data-mode="studio"><label for="studioCost"><span data-i="studioCost"></span><small data-i="studioCost_h"></small></label><div class="field"><input id="studioCost" type="number" inputmode="decimal" min="0" step="50"><span class="unit">€</span></div></div>
+      </fieldset>
+
+      <fieldset>
+        <legend data-i="s3"></legend>
+        <div class="row wide"><label for="status" data-i="status"></label>
+          <select id="status"><option value="micro" data-i="st_micro"></option><option value="reel" data-i="st_reel"></option></select></div>
+        <div class="row"><label for="rate"><span data-i="rate"></span><small id="rate_h"></small></label><div class="field"><input id="rate" type="number" inputmode="decimal" min="0" max="90" step="0.1"><span class="unit">%</span></div></div>
+        <div class="row"><label for="fixed"><span data-i="fixed"></span><small data-i="fixed_h"></small></label><div class="field"><input id="fixed" type="number" inputmode="decimal" min="0" step="10"><span class="unit">€</span></div></div>
+      </fieldset>
+
+      <fieldset>
+        <legend data-i="s4"></legend>
+        <div class="row"><label for="target" data-i="target"></label><div class="field"><input id="target" type="number" inputmode="decimal" min="0" step="50"><span class="unit">€</span></div></div>
+      </fieldset>
+
+      <button type="button" class="reset" id="reset" data-i="reset"></button>
+    </form>
+
+    <div class="results" aria-live="polite">
+      <div class="sample" id="sample" data-i="sample"></div>
+
+      <div class="hook">
+        <div class="from"><div class="k" data-i="r_app"></div><div class="v" id="o-app"></div><div class="s" id="o-app-s"></div></div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="to"><div class="k" data-i="r_real"></div><div class="v" id="o-real"></div><div class="s" id="o-real-s"></div></div>
+      </div>
+
+      <div class="net"><span class="k" data-i="r_net"></span><span class="v" id="o-net"></span><span class="s" id="o-net-s"></span></div>
+
+      <section class="card">
+        <h2 id="o-split-h"></h2>
+        <div class="bar" id="o-bar"></div>
+        <ul class="legend" id="o-legend"></ul>
+      </section>
+
+      <section class="card">
+        <h2 data-i="rec_h"></h2>
+        <ul class="recs" id="o-recs"></ul>
+      </section>
+
+      <section class="card">
+        <h2 data-i="cmp_h"></h2>
+        <div class="tablewrap"><table>
+          <thead><tr><th data-i="cmp_mode"></th><th class="num" data-i="cmp_cost"></th><th class="num" data-i="cmp_net"></th><th class="num" data-i="cmp_hr"></th></tr></thead>
+          <tbody id="o-cmp"></tbody>
+        </table></div>
+        <p class="note" id="o-break"></p>
+      </section>
+
+      <section class="card">
+        <h2 data-i="tg_h"></h2>
+        <p id="o-target"></p>
+      </section>
+    </div>
+  </div>
+
+  <footer data-i="foot"></footer>
+</div>
+
+<script>
+const T = {
+fr: {
+  tagline: "Diagnostic gratuit pour tatoueurs à Paris : est-ce que vous gagnez vraiment de l'argent, où il part, et quel mode de travail vous rapporte le plus. Rien n'est envoyé, tout reste dans votre navigateur.",
+  s1: "Votre mois", rev: "Chiffre d'affaires encaissé", rev_h: "Total payé par les clients, acomptes compris",
+  sessions: "Nombre de séances", hTattoo: "Heures à tatouer",
+  hDraw: "Heures de dessin", hDraw_h: "Croquis, retouches, préparation du stencil",
+  hOther: "Autres heures de travail", hOther_h: "Messages clients, Instagram, ménage, montage",
+  consum: "Consommables", consum_h: "Aiguilles, encres, film, gants… (0 si le studio paie)",
+  s2: "Mode de travail", m_poste: "Location de poste", m_comm: "Commission", m_studio: "Mon propre studio",
+  s2_h: "Choisissez le vôtre. Les deux autres servent à la comparaison : gardez les valeurs d'exemple si vous ne les connaissez pas.",
+  rent: "Loyer du poste / mois", commPct: "Part prise par le studio", commPct_h: "Souvent entre 30 et 50 %",
+  studioCost: "Coût du studio / mois", studioCost_h: "Loyer, charges, assurance du local",
+  s3: "Charges et statut", status: "Statut",
+  st_micro: "Micro-entreprise", st_reel: "Société / régime réel",
+  rate: "Cotisations + impôt",
+  rate_micro: "Micro artisan : 21,2 % + 0,3 % (CFP) sur le chiffre d'affaires. À vérifier sur urssaf.fr",
+  rate_reel: "Estimation sur le bénéfice. Demandez le vrai taux à votre comptable",
+  fixed: "Autres frais fixes / mois", fixed_h: "Assurance RC pro, logiciels, transport, pub",
+  s4: "Votre objectif", target: "Revenu net visé / mois",
+  reset: "Remettre l'exemple",
+  sample: "Exemple : un tatoueur fictif en location de poste à Paris. Remplacez par vos chiffres du mois dernier.",
+  r_net: "Ce qui vous reste", r_real: "Taux horaire réel", r_app: "Taux horaire affiché",
+  net_s: "{p} % de ce que paient vos clients", real_s: "Sur {h} h de travail au total", app_s: "Prix ÷ heures à tatouer seulement",
+  split_h: "Où vont {x} payés par vos clients",
+  seg_tax: "Cotisations et impôt", seg_mode: "Poste / commission / studio", seg_cons: "Consommables", seg_fixed: "Autres frais", seg_net: "Pour vous", seg_loss: "Perte",
+  cmp_h: "Location, commission ou propre studio, avec vos chiffres", cmp_mode: "Mode", cmp_cost: "Coût / mois", cmp_net: "Net / mois", cmp_hr: "€ / h réel",
+  yours: "le vôtre", best: "le plus rentable",
+  brk: "Avec ces hypothèses, la location de poste devient plus rentable que la commission dès {x} de chiffre d'affaires par mois.",
+  brk_none: "Avec ces hypothèses, la commission reste plus rentable que la location de poste quel que soit le chiffre d'affaires.",
+  studio_note: "Le studio ne compte pas les revenus que vous pourriez tirer en louant des postes à d'autres tatoueurs.",
+  tg_h: "Pour atteindre votre objectif",
+  tg_ok: "Vous dépassez votre objectif de {d}. Gardez ce rythme et refaites le diagnostic chaque mois.",
+  tg_need: "Il vous faudrait {x} de chiffre d'affaires par mois, soit {d} de plus. Au même nombre de séances, le prix moyen passerait de {a} à {b} par séance (+{p} %).",
+  tg_imp: "Avec ce mode de travail et ces charges, l'objectif n'est pas atteignable : chaque euro encaissé ne couvre pas les frais. Changez de mode ou réduisez les coûts fixes.",
+  rec_h: "Trois choses à faire",
+  rc_hidden_t: "{h} h de travail non payées", rc_hidden_p: "Pour {a} h de tatouage, vous passez {h} h à dessiner et à répondre. Faites payer le dessin (acompte non remboursable ou forfait), et limitez le nombre de retouches incluses.",
+  rc_low_t: "Votre vrai taux horaire est de {x}", rc_low_p: "Votre prix affiché est de {y} de l'heure, mais une fois les heures cachées et les frais comptés, il vous reste à peine plus que le SMIC (environ 12 € brut). Visez au moins 25 € de l'heure réels.",
+  rc_mode_t: "{m} vous rapporterait {d} de plus par mois", rc_mode_p: "Avec les mêmes clients et vos hypothèses de coûts. Vérifiez les vraies conditions avant de changer.",
+  rc_price_t: "Augmentez votre prix moyen de {p} %", rc_price_p: "Passer de {a} à {b} par séance vous ferait atteindre votre objectif de {t} sans prendre plus de clients.",
+  rc_min_t: "Fixez un prix minimum", rc_min_p: "Votre séance moyenne est à {a}. Les petites pièces prennent presque autant de temps de préparation que les grandes : un minimum autour de {b} protège votre taux horaire.",
+  rc_cons_t: "Les consommables pèsent {p} % du chiffre d'affaires", rc_cons_p: "Au-dessus de 10 %, comparez vos fournisseurs ou intégrez le coût dans le prix des grandes pièces.",
+  rc_ok_t: "Votre modèle tient", rc_ok_p: "Vous gagnez votre vie à un taux horaire correct. Refaites ce diagnostic chaque mois pour voir les tendances.",
+  rc_loss_t: "Vous perdez de l'argent ce mois-ci", rc_loss_p: "Vos frais dépassent ce que vous encaissez. Commencez par le mode de travail et les frais fixes.",
+  foot: "Tattoo BI · version 0 · calculs indicatifs, ne remplacent pas un comptable. Les taux de cotisation changent chaque année : vérifiez-les sur urssaf.fr."
+},
+zh: {
+  tagline: "给巴黎纹身师的免费诊断:你到底赚没赚钱、钱漏在哪、哪种工作模式最划算。数据不会上传,只留在你的浏览器里。",
+  s1: "你这个月", rev: "实收营业额", rev_h: "客人实际付的总额,含定金",
+  sessions: "做了几单", hTattoo: "纹身时长",
+  hDraw: "画稿时长", hDraw_h: "草图、改稿、做转印",
+  hOther: "其他工作时长", hOther_h: "回客人消息、发 Instagram、打扫、准备",
+  consum: "耗材", consum_h: "针、墨水、保鲜膜、手套…(店里出就填 0)",
+  s2: "工作模式", m_poste: "租工位", m_comm: "分成", m_studio: "自己开店",
+  s2_h: "选你现在的模式。另外两个用来对比:不清楚的话保留示例数字就行。",
+  rent: "工位月租", commPct: "店里抽成", commPct_h: "一般在 30% 到 50% 之间",
+  studioCost: "开店月成本", studioCost_h: "房租、水电、店面保险",
+  s3: "税费和身份", status: "身份",
+  st_micro: "Micro-entreprise(微型企业)", st_reel: "公司 / 实际税制(réel)",
+  rate: "社保 + 税",
+  rate_micro: "Micro 手工业者:营业额的 21.2% + 0.3%(培训费)。请在 urssaf.fr 核实",
+  rate_reel: "按利润估算。具体税率问你的会计",
+  fixed: "其他固定开支 / 月", fixed_h: "职业保险、软件、交通、广告",
+  s4: "你的目标", target: "每月想净赚",
+  reset: "恢复示例",
+  sample: "示例:一位在巴黎租工位的虚构纹身师。换成你上个月的数字。",
+  r_net: "你实际剩下", r_real: "真实时薪", r_app: "表面时薪",
+  net_s: "占客人付款的 {p}%", real_s: "按总共 {h} 小时工作计算", app_s: "价格 ÷ 纹身时长",
+  split_h: "客人付的 {x} 都去哪了",
+  seg_tax: "社保和税", seg_mode: "工位 / 分成 / 店租", seg_cons: "耗材", seg_fixed: "其他开支", seg_net: "你的", seg_loss: "亏损",
+  cmp_h: "租工位、分成还是自己开店:按你的数字算", cmp_mode: "模式", cmp_cost: "月成本", cmp_net: "月净收入", cmp_hr: "真实时薪",
+  yours: "你现在", best: "最划算",
+  brk: "按这些假设,营业额每月超过 {x} 时,租工位比分成更划算。",
+  brk_none: "按这些假设,无论营业额多少,分成都比租工位划算。",
+  studio_note: "开店这一项没有算你把工位租给其他纹身师的收入。",
+  tg_h: "要达到你的目标",
+  tg_ok: "你已经超过目标 {d}。保持这个节奏,每个月重新诊断一次。",
+  tg_need: "你每月需要 {x} 营业额,还差 {d}。单数不变的话,平均每单价格要从 {a} 提到 {b}(+{p}%)。",
+  tg_imp: "在这个模式和开支下,目标达不到:每收一欧都盖不住成本。换模式或者减少固定开支。",
+  rec_h: "三件该做的事",
+  rc_hidden_t: "{h} 小时没收钱的工作", rc_hidden_p: "纹 {a} 小时,你要花 {h} 小时画稿和回消息。画稿要收钱(不退的定金或设计费),并限制免费改稿次数。",
+  rc_low_t: "你的真实时薪只有 {x}", rc_low_p: "你的表面时薪是 {y},但算上隐形工时和开支,只比法国最低时薪(税前约 12 €)高一点。真实时薪至少应该到 25 €。",
+  rc_mode_t: "换成{m}每月能多赚 {d}", rc_mode_p: "同样的客人,按你填的成本假设计算。换之前先确认真实条件。",
+  rc_price_t: "平均价格提高 {p}%", rc_price_p: "每单从 {a} 提到 {b},不用多接客人就能达到每月 {t} 的目标。",
+  rc_min_t: "定一个起步价", rc_min_p: "你平均每单 {a}。小图的准备时间和大图差不多,起步价定在 {b} 左右能保住时薪。",
+  rc_cons_t: "耗材占营业额 {p}%", rc_cons_p: "超过 10% 就该比一比供应商,或者把成本算进大图的价格里。",
+  rc_ok_t: "你的模式是健康的", rc_ok_p: "你的收入和时薪都合理。每个月重新诊断一次,看变化趋势。",
+  rc_loss_t: "这个月你在亏钱", rc_loss_p: "开支超过了收入。先看工作模式和固定开支。",
+  foot: "Tattoo BI · 第 0 版 · 计算仅供参考,不能代替会计。社保税率每年会变,请在 urssaf.fr 核实。"
+},
+en: {
+  tagline: "A free check-up for tattoo artists in Paris: are you really making money, where it goes, and which way of working pays you the most. Nothing is sent anywhere; it all stays in your browser.",
+  s1: "Your month", rev: "Revenue collected", rev_h: "Everything clients paid, deposits included",
+  sessions: "Sessions", hTattoo: "Hours tattooing",
+  hDraw: "Hours drawing", hDraw_h: "Sketches, revisions, stencil prep",
+  hOther: "Other work hours", hOther_h: "Client messages, Instagram, cleaning, setup",
+  consum: "Supplies", consum_h: "Needles, ink, film, gloves… (0 if the studio pays)",
+  s2: "Way of working", m_poste: "Chair rental", m_comm: "Commission", m_studio: "My own studio",
+  s2_h: "Pick yours. The other two are for comparison: keep the example values if you don't know them.",
+  rent: "Chair rent / month", commPct: "Studio's cut", commPct_h: "Usually 30 to 50%",
+  studioCost: "Studio cost / month", studioCost_h: "Rent, bills, premises insurance",
+  s3: "Taxes and status", status: "Status",
+  st_micro: "Micro-entreprise", st_reel: "Company / régime réel",
+  rate: "Contributions + tax",
+  rate_micro: "Micro artisan: 21.2% + 0.3% (training levy) of revenue. Check on urssaf.fr",
+  rate_reel: "Estimated on profit. Ask your accountant for the real rate",
+  fixed: "Other fixed costs / month", fixed_h: "Liability insurance, software, transport, ads",
+  s4: "Your goal", target: "Target net income / month",
+  reset: "Reset to example",
+  sample: "Example: a made-up artist renting a chair in Paris. Replace with your numbers from last month.",
+  r_net: "What you keep", r_real: "Real hourly rate", r_app: "Hourly rate on paper",
+  net_s: "{p}% of what clients pay", real_s: "Across {h} h of total work", app_s: "Price ÷ tattooing hours only",
+  split_h: "Where {x} from your clients goes",
+  seg_tax: "Contributions and tax", seg_mode: "Chair / commission / studio", seg_cons: "Supplies", seg_fixed: "Other costs", seg_net: "Yours", seg_loss: "Loss",
+  cmp_h: "Chair rental, commission or own studio, with your numbers", cmp_mode: "Mode", cmp_cost: "Cost / month", cmp_net: "Net / month", cmp_hr: "Real € / h",
+  yours: "yours", best: "best",
+  brk: "With these assumptions, renting a chair beats commission once you bring in more than {x} a month.",
+  brk_none: "With these assumptions, commission beats chair rental at any revenue.",
+  studio_note: "The studio row doesn't count income you could make by renting chairs to other artists.",
+  tg_h: "To reach your goal",
+  tg_ok: "You're {d} above your goal. Keep it up and redo this check every month.",
+  tg_need: "You'd need {x} in monthly revenue, {d} more than now. With the same number of sessions, your average price goes from {a} to {b} per session (+{p}%).",
+  tg_imp: "With this way of working and these costs, the goal can't be reached: each euro collected doesn't cover costs. Change mode or cut fixed costs.",
+  rec_h: "Three things to do",
+  rc_hidden_t: "{h} h of unpaid work", rc_hidden_p: "For {a} h of tattooing you spend {h} h drawing and answering messages. Charge for design (non-refundable deposit or design fee) and cap the free revisions.",
+  rc_low_t: "Your real hourly rate is {x}", rc_low_p: "Your rate on paper is {y}, but after hidden hours and costs you keep barely more than French minimum wage (about €12 gross). Aim for at least €25 a real hour.",
+  rc_mode_t: "{m} would earn you {d} more a month", rc_mode_p: "Same clients, using your cost assumptions. Check the real terms before switching.",
+  rc_price_t: "Raise your average price by {p}%", rc_price_p: "Going from {a} to {b} per session reaches your {t} goal without taking more clients.",
+  rc_min_t: "Set a minimum price", rc_min_p: "Your average session is {a}. Small pieces take almost as much prep as big ones: a minimum around {b} protects your hourly rate.",
+  rc_cons_t: "Supplies are {p}% of revenue", rc_cons_p: "Above 10%, compare suppliers or build the cost into the price of large pieces.",
+  rc_ok_t: "Your model works", rc_ok_p: "You make a living at a decent hourly rate. Redo this check every month to see the trend.",
+  rc_loss_t: "You're losing money this month", rc_loss_p: "Costs are higher than what you collect. Start with your way of working and fixed costs.",
+  foot: "Tattoo BI · version 0 · estimates only, not a substitute for an accountant. Contribution rates change every year: check them on urssaf.fr."
+}};
+
+const SAMPLE = { rev: 3200, sessions: 16, hTattoo: 42, hDraw: 24, hOther: 18, consum: 280, mode: "poste", rent: 600, commPct: 40, studioCost: 2600, status: "micro", rate: 21.5, fixed: 180, target: 2500 };
+const RATE_DEFAULT = { micro: 21.5, reel: 40 };
+const NUM_IDS = ["rev","sessions","hTattoo","hDraw","hOther","consum","rent","commPct","studioCost","rate","fixed","target"];
+const KEY = "tattoo-bi-v0";
+let lang = "fr";
+const $ = id => document.getElementById(id);
+const t = (k, v = {}) => (T[lang][k] || k).replace(/\{(\w+)\}/g, (_, n) => v[n] ?? "");
+const loc = () => ({ fr: "fr-FR", zh: "zh-CN", en: "en-GB" })[lang];
+const eur = n => new Intl.NumberFormat(loc(), { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(Math.round(n));
+const eur1 = n => new Intl.NumberFormat(loc(), { style: "currency", currency: "EUR", maximumFractionDigits: 1, minimumFractionDigits: 1 }).format(n);
+const num = (n, d = 0) => new Intl.NumberFormat(loc(), { maximumFractionDigits: d }).format(n);
+
+function read() {
+  const s = {};
+  NUM_IDS.forEach(id => { const v = parseFloat($(id).value); s[id] = isFinite(v) && v >= 0 ? v : 0; });
+  s.mode = document.querySelector('input[name="mode"]:checked')?.value || "poste";
+  s.status = $("status").value;
+  return s;
+}
+function write(s) {
+  NUM_IDS.forEach(id => { $(id).value = s[id]; });
+  $("m-" + s.mode).checked = true;
+  $("status").value = s.status;
+}
+const isSample = s => Object.keys(SAMPLE).every(k => s[k] === SAMPLE[k]);
+
+/* Core model: P = what clients paid. Returns the money split for one mode. */
+function model(s, mode, P = s.rev) {
+  const r = Math.min(s.rate, 90) / 100;
+  const modeCost = mode === "poste" ? s.rent : mode === "comm" ? P * Math.min(s.commPct, 100) / 100 : s.studioCost;
+  const kept = P - modeCost;                         // what the artist invoices / keeps before costs
+  const base = s.status === "micro" ? (mode === "comm" ? kept : P) : kept - s.consum - s.fixed;
+  const tax = Math.max(0, base) * r;
+  const net = kept - s.consum - s.fixed - tax;
+  return { modeCost, tax, net };
+}
+// revenue P that gives a target net in a mode (net is piecewise linear; solve on the taxed branch, then check)
+function revenueFor(s, mode, target) {
+
+  const lin = p => model(s, mode, p).net;
+  const slope = (lin(20000) - lin(10000)) / 10000;
+  if (slope <= 0) return null;
+  const P = 10000 + (target - lin(10000)) / slope;
+  return P < 0 ? 0 : P;
+}
+function breakEvenPosteComm(s) {
+  const d = p => model(s, "poste", p).net - model(s, "comm", p).net;
+  const d1 = d(10000), d2 = d(20000);
+  const slope = (d2 - d1) / 10000;
+  if (slope <= 0) return null;
+  return Math.max(0, 10000 - d1 / slope);
+}
+
+function render() {
+  const s = read();
+  try { localStorage.setItem(KEY, JSON.stringify({ s, lang })); } catch (e) {}
+  $("sample").hidden = !isSample(s);
+  $("rate_h").textContent = t(s.status === "micro" ? "rate_micro" : "rate_reel");
+  document.querySelectorAll("[data-mode]").forEach(el => {
+    el.classList.toggle("is-yours", el.dataset.mode === s.mode);
+    el.querySelector("label").dataset.yours = "· " + t("yours");
+  });
+
+  const m = model(s, s.mode);
+  const hours = s.hTattoo + s.hDraw + s.hOther;
+  const real = hours > 0 ? m.net / hours : 0;
+  const app = s.hTattoo > 0 ? s.rev / s.hTattoo : 0;
+
+  $("o-net").textContent = eur(m.net);
+  $("o-net").className = "v " + (m.net < 0 ? "bad" : m.net >= s.target && s.target > 0 ? "good" : "");
+  $("o-net-s").textContent = s.rev > 0 ? t("net_s", { p: num(Math.max(0, m.net) / s.rev * 100) }) : "";
+  $("o-real").textContent = eur1(real);
+  $("o-real").className = "v " + (real < 15 ? "bad" : "");
+  $("o-real-s").textContent = t("real_s", { h: num(hours, 1) });
+  $("o-app").textContent = eur1(app);
+  $("o-app-s").textContent = t("app_s");
+
+  // Split bar
+  $("o-split-h").textContent = t("split_h", { x: eur(s.rev) });
+  const segs = [
+    ["seg_mode", m.modeCost, "--seg1"], ["seg_tax", m.tax, "--seg2"], ["seg_cons", s.consum, "--seg3"],
+    ["seg_fixed", s.fixed, "--seg4"], ["seg_net", Math.max(0, m.net), "--seg5"]
+  ];
+  const total = Math.max(s.rev, segs.reduce((a, x) => a + x[1], 0)) || 1;
+  $("o-bar").innerHTML = segs.map(([k, v, c]) => `<span title="${t(k)}" style="width:${v / total * 100}%;background:var(${c})"></span>`).join("");
+  const legend = segs.map(([k, v, c]) => `<li><i style="background:var(${c})"></i><span>${t(k)}</span><b>${eur(v)}</b></li>`);
+  if (m.net < 0) legend.push(`<li><i style="background:var(--bad)"></i><span>${t("seg_loss")}</span><b>${eur(m.net)}</b></li>`);
+  $("o-legend").innerHTML = legend.join("");
+
+  // Comparison
+  const modes = ["poste", "comm", "studio"].map(k => ({ k, ...model(s, k) }));
+  const best = modes.reduce((a, b) => b.net > a.net ? b : a);
+  $("o-cmp").innerHTML = modes.map(x => `<tr><td>${t("m_" + x.k)}${x.k === s.mode ? `<span class="pill yours">${t("yours")}</span>` : ""}${x.k === best.k ? `<span class="pill best">${t("best")}</span>` : ""}</td><td class="num">${eur(x.modeCost)}</td><td class="num">${eur(x.net)}</td><td class="num">${hours > 0 ? eur1(x.net / hours) : "–"}</td></tr>`).join("");
+  const be = breakEvenPosteComm(s);
+  $("o-break").textContent = (be === null ? t("brk_none") : t("brk", { x: eur(be) })) + " " + t("studio_note");
+
+  // Target
+  const need = revenueFor(s, s.mode, s.target);
+  const avg = s.sessions > 0 ? s.rev / s.sessions : 0;
+  let tgText, needAvg = 0, pct = 0;
+  if (m.net >= s.target) tgText = t("tg_ok", { d: eur(m.net - s.target) });
+  else if (need === null) tgText = t("tg_imp");
+  else {
+    needAvg = s.sessions > 0 ? need / s.sessions : 0;
+    pct = avg > 0 ? (needAvg / avg - 1) * 100 : 0;
+    tgText = t("tg_need", { x: eur(need), d: eur(need - s.rev), a: eur(avg), b: eur(needAvg), p: num(pct) });
+  }
+  $("o-target").textContent = tgText;
+
+  // Recommendations, ranked by priority, top three
+  const recs = [];
+  if (m.net < 0) recs.push(["bad", "rc_loss_t", "rc_loss_p", {}]);
+  const hidden = s.hDraw + s.hOther;
+  if (s.hTattoo > 0 && hidden >= s.hTattoo * 0.5) recs.push(["warn", "rc_hidden_t", "rc_hidden_p", { h: num(hidden, 1), a: num(s.hTattoo, 1) }]);
+  if (hours > 0 && real < 20 && m.net >= 0) recs.push(["bad", "rc_low_t", "rc_low_p", { x: eur1(real), y: eur1(app) }]);
+  if (best.k !== s.mode && best.net - m.net > 100) recs.push(["warn", "rc_mode_t", "rc_mode_p", { m: t("m_" + best.k), d: eur(best.net - m.net) }]);
+  if (m.net < s.target && need !== null && s.sessions > 0 && pct > 0) recs.push(["warn", "rc_price_t", "rc_price_p", { p: num(pct), a: eur(avg), b: eur(needAvg), t: eur(s.target) }]);
+  if (avg > 0 && avg < 150) recs.push(["warn", "rc_min_t", "rc_min_p", { a: eur(avg), b: eur(Math.max(120, Math.ceil(avg * 1.3 / 10) * 10)) }]);
+  if (s.rev > 0 && s.consum / s.rev > 0.1) recs.push(["warn", "rc_cons_t", "rc_cons_p", { p: num(s.consum / s.rev * 100) }]);
+  if (!recs.length) recs.push(["good", "rc_ok_t", "rc_ok_p", {}]);
+  $("o-recs").innerHTML = recs.slice(0, 3).map(([c, a, b, v]) => `<li class="${c}"><strong>${t(a, v)}</strong><p>${t(b, v)}</p></li>`).join("");
+}
+
+function applyLang(l) {
+  lang = l;
+  document.documentElement.lang = { fr: "fr", zh: "zh-CN", en: "en" }[l];
+  document.querySelectorAll("[data-i]").forEach(el => { el.textContent = t(el.dataset.i); });
+  document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === l)));
+  render();
+}
+
+let saved = null;
+try { saved = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) {}
+write(saved?.s ? { ...SAMPLE, ...saved.s } : SAMPLE);
+const prevStatus = { v: $("status").value };
+$("f").addEventListener("input", render);
+$("f").addEventListener("change", e => {
+  if (e.target.id === "status" && e.target.value !== prevStatus.v) {
+    $("rate").value = RATE_DEFAULT[e.target.value];
+    prevStatus.v = e.target.value;
+  }
+  render();
+});
+$("f").addEventListener("submit", e => e.preventDefault());
+$("reset").addEventListener("click", () => { write(SAMPLE); prevStatus.v = SAMPLE.status; render(); });
+document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => applyLang(b.dataset.lang)));
+const hashLang = () => { const h = location.hash.slice(1); return T[h] ? h : null; };
+window.addEventListener("hashchange", () => { const h = hashLang(); if (h) applyLang(h); });
+applyLang(hashLang() || (saved?.lang && T[saved.lang] ? saved.lang : "fr"));
+</script>
