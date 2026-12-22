@@ -47,6 +47,7 @@
   function list(c){ mode(false); if(gt) gt(c); try{ window.scrollTo(0, 0); }catch(e){} }
   back.addEventListener('click', function(){ mode(true); try{ window.scrollTo(0, 0); }catch(e){} });
   if(gt) window.__galTab = function(c){ lastExt = Date.now(); mode(false); return gt.apply(this, arguments); };
+  document.addEventListener('click', function(e){ var l = e.target.closest && e.target.closest('a[href$="#galerie"]'); if(l && !l.hasAttribute('data-tab') && !l.closest('.ap-strip') && l.id !== 'browseFlash') setTimeout(function(){ lastExt = 0; mode(true); }, 30); });
   try{ new MutationObserver(function(){ if(!sec.classList.contains('pg-off') && Date.now() - lastExt > 1200 && !sec.__vis){ mode(true); } sec.__vis = !sec.classList.contains('pg-off'); lock(); }).observe(sec, {attributes:true, attributeFilter:['class']}); }catch(e){}
   texts(); try{ new MutationObserver(texts).observe(document.documentElement, {attributes:true, attributeFilter:['data-lang', 'lang']}); }catch(e){}
   function find(t){ var a = window.HYP_ITEMS; for(var i = 0; i < a.length; i++) if(a[i].title === t[0] && a[i].cat === t[1] && a[i].imgs) return a[i]; return null; }
