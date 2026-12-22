@@ -1,0 +1,66 @@
+/* Salon : la galerie de Teniers avec les peintures et dessins accrochés dans les cadres (ordinateur seulement). */
+(function(){
+  if(window.__salon) return; window.__salon = 1;
+  var sec = document.getElementById('galerie'); if(!sec || !window.HYP_ITEMS) return;
+  var W = 2400, HH = 1910, BG = '/img/salon/teniers.webp', T = [["Maman", "peinture", 0.647], ["Jeune femme au voile", "peinture", 0.786], ["Orphée et Eurydice", "peinture", 0.666], ["Bateaux", "peinture", 1.786], ["Tommies au bain", "peinture", 0.648], ["Alyona joue pour moi", "dessin", 1.511], ["Cuirassier blessé", "dessin", 1], ["Portrait d'homme", "dessin", 0.75], ["La baignoire", "dessin", 0.791], ["Jeune fille à la frange", "dessin", 1], ["Les traces", "dessin", 1.07], ["Buissons dans le vent", "dessin", 1.501], ["L'Amant", "dessin", 0.774], ["Croquis d'homme", "dessin", 0.639], ["Torse", "dessin", 0.768], ["Possession", "dessin", 1.408], ["Figure debout", "dessin", 0.812], ["Buste de profil", "dessin", 0.832], ["De dos", "dessin", 1.012], ["Figure assise", "dessin", 1.261], ["Figure repliée", "dessin", 1]], SL = [[3, 2.271, [14, 12], [618, 12], [618, 278], [14, 278]], ['m', 0, 0, 632, 14, 0, 279, 0, 1], ['m', 0, 0, 14, 293, 618, 0, 1, 0], ['m', 0, 0, 14, 14, 618, 279, 1, 1], [8, 0.888, [238.0, 345.0], [601.2, 345.0], [601.2, 754.2], [238.0, 754.2]], [0, 0.623, [928.8, 340.0], [1193.7, 340.0], [1193.7, 765.5], [928.8, 765.5]], [14, 0.450, [1256.5, 328.8], [1464.5, 328.8], [1464.5, 791.0], [1256.5, 791.0], 0, '25% 50%', 0, 'translateY(2.6%) scale(1.055)'], [1, 0.755, [1518.2, 345.2], [1841.7, 345.2], [1841.7, 773.7], [1518.2, 773.7]], [6, 1.070, [1912.0, 349.0], [2381, 349.0], [2381, 787.5], [1912.0, 787.5]], ['m', 2380, 335, 20, 465, 1892, 335, 1, 0], [11, 1.510, [154.0, 805.8], [371.7, 805.8], [371.7, 950.0], [154.0, 950.0]], [15, 1.584, [152.5, 989.5], [382.2, 989.5], [382.2, 1134.5], [152.5, 1134.5]], [4, 0.645, [437.5, 816.2], [638.0, 816.2], [638.0, 1127.0], [437.5, 1127.0]], ["o", 598, 1107, 646, 1127, 1], [7, 0.755, [932.5, 833.5], [1151.0, 833.5], [1151.0, 1123.0], [932.5, 1123.0]], ["o", 992, 1113, 1044, 1126, 1], [5, 1.216, [1202.5, 829.8], [1591.2, 829.8], [1591.2, 1149.5], [1202.5, 1149.5]], [10, 1.000, [1639.0, 840.2], [1838.0, 840.2], [1838.0, 1039.2], [1639.0, 1039.2], 0, 0, 'c'], [19, 1.244, [1896.2, 845.5], [2120.7, 845.5], [2120.7, 1026.0], [1896.2, 1026.0]], [12, 0.700, [2178.2, 849.2], [2377.0, 849.2], [2377.0, 1133.0], [2178.2, 1133.0], 0, '0 50%'], ['m', 2376, 836, 24, 184, 2160, 836, 1, 0], ['m', 2376, 1020, 24, 130, 2160, 836, 1, 1], [2, 0.666, [1677, 1077], [2130, 1064], [2034, 1848], [1604, 1664]], ["o", 1490, 1465, 1795, 1840], ["o", 1975, 1452, 2315, 1890], [16, 0.759, [1525.8, 1501.0], [1755.5, 1501.0], [1755.5, 1803.5], [1525.8, 1803.5]], [13, 0.717, [2011.8, 1488.2], [2272.9, 1488.2], [2272.9, 1852.2], [2011.8, 1852.2], 0, 0, 'c'], [18, 1.0, [1292, 1542], [1462, 1607], [1412, 1792], [1247, 1710]], ["o", 1405, 1642, 1595, 1885], [17, 0.6, [1324, 1318], [1449, 1322], [1462, 1536], [1343, 1506], 0, 0, 'c'], ['o', 415, 1525, 695, 1910, 'polygon(1.8% 9.9%,82.1% 1.8%,97.1% 81.8%,16.8% 98.7%)'], [9, 0.72, [452, 1590], [627, 1565], [655, 1815], [487, 1867]]];
+  var css = '.salon{display:none}@media (min-width:1000px) and (hover:hover){.salon{display:block;position:relative;width:100%;overflow:hidden;background:#170d0b;margin-top:var(--salon-top,0px)}' +
+    '.salon-st{position:absolute;left:0;top:0;width:2400px;height:1910px;transform-origin:0 0}.salon-st>img.bg{position:absolute;left:0;top:0;width:2400px;height:1910px;max-width:none}' +
+    '.salon .sl{position:absolute;left:0;top:0;transform-origin:0 0;cursor:pointer;overflow:hidden}.salon .sl img{width:100%;height:100%;max-width:none;object-fit:cover;display:block}' +
+    '.salon .sl:after{content:"";position:absolute;inset:0;box-shadow:inset 0 10px 14px -6px rgba(20,10,5,.55),inset 6px 0 10px -6px rgba(20,10,5,.35);pointer-events:none}' +
+    '.salon-t{position:absolute;right:28px;top:18px;margin:0;font-weight:400;font-size:32px;line-height:1.2;color:#f6ecdb;text-shadow:0 1px 6px rgba(0,0,0,.8);pointer-events:none}' +
+    '.salon-h{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);margin:0;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#f6ecdb;text-shadow:0 1px 6px #000,0 0 14px #000;white-space:nowrap;pointer-events:none;transition:opacity 1.2s}' +
+    '.salon-c{position:absolute;left:14px;bottom:6px;margin:0;font-size:9px;letter-spacing:.05em;color:#f6ecdb;opacity:.7;text-shadow:0 1px 4px #000}.salon-c a{color:inherit}' +
+    '.salon-tip{position:fixed;z-index:60;pointer-events:none;background:#2a1c15;color:#f8f3ea;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:7px 12px;border-radius:20px;opacity:0;transition:opacity .2s;transform:translate(14px,-50%);white-space:nowrap}}';
+  var stl = document.createElement('style'); stl.textContent = css; document.head.appendChild(stl);
+  var box = document.createElement('div'); box.className = 'salon'; box.setAttribute('aria-hidden', 'true');
+  var st = document.createElement('div'); st.className = 'salon-st'; box.appendChild(st);
+  var bg = document.createElement('img'); bg.className = 'bg'; bg.alt = ''; bg.src = BG; st.appendChild(bg);
+  var ttl = document.createElement('h3'); ttl.className = 'salon-t display'; box.appendChild(ttl);
+  var hint = document.createElement('p'); hint.className = 'salon-h'; box.appendChild(hint);
+  var cred = document.createElement('p'); cred.className = 'salon-c'; box.appendChild(cred);
+  var tip = document.createElement('div'); tip.className = 'salon-tip'; document.body.appendChild(tip);
+  sec.insertBefore(box, sec.firstChild);
+  function tt(t){ try{ return window.__t ? window.__t(t) : t; }catch(e){ return t; } }
+  function lg(){ return document.documentElement.getAttribute('data-lang') || document.documentElement.lang || 'fr'; }
+  function texts(){
+    var l = lg().slice(0, 2);
+    ttl.textContent = l === 'zh' ? tt('Peintures') + '与' + tt('Dessins') : tt('Peintures') + ' & ' + tt('Dessins').toLowerCase();
+    hint.textContent = l === 'zh' ? '点击作品查看' : l === 'en' ? 'Click a work to open it' : 'Cliquez une œuvre pour l\'ouvrir';
+    cred.innerHTML = (l === 'zh' ? '背景：' : l === 'en' ? 'Background: ' : 'Fond : ') + 'David Teniers le Jeune, L\'archiduc Léopold-Guillaume dans sa galerie de peintures à Bruxelles, 1653 · ' + (l === 'zh' ? '公有领域' : l === 'en' ? 'public domain' : 'domaine public') + ', via <a href="https://commons.wikimedia.org/wiki/File:David_Teniers_II_-_Archduke_Leopold_Wilhelm_and_the_artist_in_the_archducal_picture_gallery_in_Brussels_(1653).jpg" target="_blank" rel="noopener">Wikimedia Commons</a>';
+  }
+  texts(); try{ new MutationObserver(texts).observe(document.documentElement, {attributes:true, attributeFilter:['data-lang', 'lang']}); }catch(e){}
+  function find(t){ var a = window.HYP_ITEMS; for(var i = 0; i < a.length; i++) if(a[i].title === t[0] && a[i].cat === t[1] && a[i].imgs) return a[i]; return null; }
+  function thumb(u){ return 'img/s/' + u.slice(4).replace(/\.\w+$/, '') + '-480.webp'; }
+  function H(w, h, q){
+    var x0 = q[0][0], y0 = q[0][1], x1 = q[1][0], y1 = q[1][1], x2 = q[2][0], y2 = q[2][1], x3 = q[3][0], y3 = q[3][1];
+    var dx1 = x1 - x2, dx2 = x3 - x2, sx = x0 - x1 + x2 - x3, dy1 = y1 - y2, dy2 = y3 - y2, sy = y0 - y1 + y2 - y3, d = dx1 * dy2 - dx2 * dy1;
+    var g = (sx * dy2 - dx2 * sy) / d, hh = (dx1 * sy - sx * dy1) / d, a = x1 - x0 + g * x1, b = x3 - x0 + hh * x3, c = x0, e = y1 - y0 + g * y1, f = y3 - y0 + hh * y3, i = y0;
+    return 'matrix3d(' + [a / w, e / w, 0, g / w, b / h, f / h, 0, hh / h, 0, 0, 1, 0, c, i, 0, 1].join(',') + ')';
+  }
+  SL.forEach(function(o){
+    if(o[0] === 'o'){ var oc = document.createElement('div'); oc.style.cssText = 'position:absolute;overflow:hidden;pointer-events:none;left:' + o[1] + 'px;top:' + o[2] + 'px;width:' + (o[3] - o[1]) + 'px;height:' + (o[4] - o[2]) + 'px'; var oi = document.createElement('img'); oi.alt = ''; oi.src = BG; oi.style.cssText = 'position:absolute;max-width:none;width:' + W + 'px;height:' + HH + 'px;left:' + (-o[1]) + 'px;top:' + (-o[2]) + 'px'; if(typeof o[5] === 'string'){ oc.style.clipPath = o[5]; oc.style.webkitClipPath = o[5]; } else if(o[5]) oc.style.borderRadius = '50% 50% 0 0 / 100% 100% 0 0'; oc.appendChild(oi); st.appendChild(oc); return; }
+    if(o[0] === 'm'){ var mc = document.createElement('div'); mc.style.cssText = 'position:absolute;overflow:hidden;pointer-events:none;left:' + o[1] + 'px;top:' + o[2] + 'px;width:' + o[3] + 'px;height:' + o[4] + 'px;transform:scale(' + (o[7] ? -1 : 1) + ',' + (o[8] ? -1 : 1) + ')'; var mi = document.createElement('img'); mi.alt = ''; mi.src = BG; mi.style.cssText = 'position:absolute;max-width:none;width:' + W + 'px;height:' + HH + 'px;left:' + (-o[5]) + 'px;top:' + (-o[6]) + 'px'; mc.appendChild(mi); st.appendChild(mc); return; }
+    var t = T[o[0]], it = find(t); if(!it) return;
+    var src = '/' + thumb(it.imgs[0]), ar = t[2], h = 400, w = h * (o[1] || ar), d = document.createElement('div'); d.className = 'sl';
+    d.style.width = w + 'px'; d.style.height = h + 'px'; d.style.transform = H(w, h, o.slice(2, 6)); if(typeof o[6] === 'string'){ d.style.clipPath = o[6]; d.style.webkitClipPath = o[6]; } else if(o[6]) d.style.borderRadius = '50% 50% 0 0 / ' + o[6] + '% ' + o[6] + '% 0 0';
+    var im = document.createElement('img'); im.alt = ''; im.src = src;
+    (function(){ var pr = new Image(); pr.onload = function(){ try{ var c = document.createElement('canvas'); c.width = c.height = 24; var x = c.getContext('2d'); x.drawImage(pr, 0, 0, 24, 24); var p = x.getImageData(0, 0, 24, 24).data, L = 0; for(var q = 0; q < 576; q++) L += (.299*p[q*4] + .587*p[q*4+1] + .114*p[q*4+2]) / 255; L /= 576; var wp = t[1] === 'dessin' && L > .5; var f = wp ? .9 : Math.max(.8, Math.min(.9, Math.pow(.5 / L, .75))); var flt = 'brightness(' + f.toFixed(3) + ') contrast(1.04)' + (t[1] === 'dessin' ? (wp ? ' sepia(.16)' : ' sepia(.05)') : ' saturate(1.06)') + ' blur(.3px)'; d.querySelectorAll('img').forEach(function(g){ g.style.filter = flt; }); }catch(e){} }; pr.src = src; })();
+    if(o[7]) im.style.objectPosition = o[7]; if(o[9]) im.style.transform = o[9];
+    if(o[8]){ im.style.objectFit = 'contain'; var sar = w / h, iar = ar; [0, 1].forEach(function(side){ var b = document.createElement('div'), bi = document.createElement('img'); bi.alt = ''; bi.src = src; b.style.cssText = 'position:absolute;overflow:hidden;pointer-events:none;'; bi.style.cssText = 'position:absolute;max-width:none;object-fit:fill;';
+      if(iar > sar){ var bh = (h - w / iar) / 2 + 1; b.style.left = 0; b.style.width = w + 'px'; b.style.height = bh + 'px'; b.style[side ? 'bottom' : 'top'] = 0; bi.style.left = 0; bi.style.width = w + 'px'; bi.style.height = (bh * 50) + 'px'; bi.style[side ? 'bottom' : 'top'] = 0; }
+      else { var bw = (w - h * iar) / 2 + 1; b.style.top = 0; b.style.height = h + 'px'; b.style.width = bw + 'px'; b.style[side ? 'right' : 'left'] = 0; bi.style.top = 0; bi.style.height = h + 'px'; bi.style.width = (bw * 50) + 'px'; bi.style[side ? 'right' : 'left'] = 0; }
+      b.appendChild(bi); d.appendChild(b); }); }
+    d.appendChild(im); st.appendChild(d);
+    d.addEventListener('click', function(){ tip.style.opacity = 0; if(window.__galTab) window.__galTab(it.cat); if(window.HYP_OPEN) window.HYP_OPEN(it); });
+    d.addEventListener('mousemove', function(e){ tip.textContent = tt(it.title); tip.style.left = e.clientX + 'px'; tip.style.top = e.clientY + 'px'; tip.style.opacity = 1; });
+    d.addEventListener('mouseleave', function(){ tip.style.opacity = 0; });
+  });
+  function fit(){
+    var hd = document.querySelector('.topbar, header'), top = hd ? hd.getBoundingClientRect().height : 0;
+    var w = box.clientWidth || innerWidth, h = Math.max(420, Math.min(innerHeight - top, w * HH / W));
+    box.style.height = (h + top) + 'px'; var k = Math.min(w / W, h / HH);
+    st.style.transform = 'translate(' + ((w - W * k) / 2) + 'px,' + (top + (h - HH * k) / 2) + 'px) scale(' + k + ')'; ttl.style.top = (top + 18) + 'px';
+  }
+  fit(); addEventListener('resize', fit); setTimeout(fit, 600);
+  setTimeout(function(){ hint.style.opacity = 0; }, 9000);
+})();

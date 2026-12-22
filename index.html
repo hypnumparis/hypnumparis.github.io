@@ -1797,6 +1797,7 @@ function peauPart(src){ var k = (src.split('__')[1] || '').split('_')[0]; return
         '<span class="dt-pair-t">' + (flash ? '<span class="ex-no">N° ' + (o.no<10?'0':'') + o.no + '</span>' : '') + '<span class="dt-pair-n">' + o.title + '</span><span class="dt-pair-go">' + (flash ? 'Voir le flash' : 'Voir le tatouage') + ' →</span></span></button></div>';
     }
     window.HYP_ITEMS = ITEMS;
+    window.HYP_OPEN = function(it){ openItem(it); };
     window.HYP_FLASH = ITEMS.filter(function(x){ return x.cat==='flash'; });
     window.HYP_CATS = CATS; window.HYP_KEY = hypKey;
     window.HYP_REORDER = function(order){
@@ -4440,4 +4441,5 @@ document.addEventListener('click', function(e){
 .cal-d.past,.resa-form .cal-d.past{opacity:.28;text-decoration:none;}
 .cal-legend .cl-x::before{content:'12';width:auto;height:auto;border:0;border-radius:0;font-style:normal;color:var(--ink-soft);text-decoration:line-through;text-decoration-thickness:1.5px;text-decoration-color:#7a1f1f;margin-right:6px;}
 </style>
+<script>(function(){ try{ if(window.matchMedia && matchMedia('(min-width:1000px) and (hover:hover)').matches){ var s = document.createElement('script'); s.src = '/salon.js'; document.body.appendChild(s); } }catch(e){} })();</script>
 </body></html>
