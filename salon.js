@@ -8,14 +8,17 @@
     '.salon .sl{position:absolute;left:0;top:0;transform-origin:0 0;cursor:pointer;overflow:hidden}.salon .sl img{width:100%;height:100%;max-width:none;object-fit:cover;display:block}' +
     '.salon .sl:after{content:"";position:absolute;inset:0;box-shadow:inset 0 10px 14px -6px rgba(20,10,5,.55),inset 6px 0 10px -6px rgba(20,10,5,.35);pointer-events:none}' +
     '.salon-t{position:absolute;right:28px;top:18px;margin:0;font-weight:400;font-size:32px;line-height:1.2;color:#f6ecdb;text-shadow:0 1px 6px rgba(0,0,0,.8);pointer-events:none}' +
+    '.salon-bar{position:absolute;left:28px;top:18px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;max-width:60%}.salon-bar button,.salon-back{font:inherit;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#f6ecdb;background:rgba(23,13,11,.55);border:1px solid rgba(246,236,219,.55);border-radius:20px;padding:7px 14px;cursor:pointer;line-height:1}.salon-bar button.on{background:#f6ecdb;color:#2a1c15;cursor:default}.salon-bar button:hover{border-color:#f6ecdb}.salon-bar i{width:1px;height:18px;background:rgba(246,236,219,.4);margin:0 4px}' +
+    '.salon-back{display:inline-block;color:inherit;background:none;border-color:currentColor;margin-left:18px;vertical-align:middle}#galerie.salon-on>.container{display:none}#galerie.salon-off>.salon{display:none}' +
     '.salon-h{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);margin:0;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#f6ecdb;text-shadow:0 1px 6px #000,0 0 14px #000;white-space:nowrap;pointer-events:none;transition:opacity 1.2s}' +
     '.salon-c{position:absolute;left:14px;bottom:6px;margin:0;font-size:9px;letter-spacing:.05em;color:#f6ecdb;opacity:.7;text-shadow:0 1px 4px #000}.salon-c a{color:inherit}' +
-    '.salon-tip{position:fixed;z-index:60;pointer-events:none;background:#2a1c15;color:#f8f3ea;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:7px 12px;border-radius:20px;opacity:0;transition:opacity .2s;transform:translate(14px,-50%);white-space:nowrap}}';
+    '}@media not ((min-width:1000px) and (hover:hover)){.salon-back{display:none}}@media (min-width:1000px) and (hover:hover){.dt.dt-salon{transform:none !important;transition:opacity .45s ease,visibility 0s linear .45s !important;box-shadow:none}.dt.dt-salon.open{transition:opacity .45s ease,visibility 0s !important}.dt.dt-salon:not(.open){opacity:0}.dt.dt-salon .dt-in{display:grid;grid-template-columns:46vw 1fr;align-items:start;min-height:100vh}.dt.dt-salon .dt-top{grid-column:1/-1;background:none !important}.dt.dt-salon .dt-top::before{display:none}.dt.dt-salon .dt-top>*{color:var(--ink) !important;text-shadow:none !important}.dt.dt-salon .dt-hero{grid-column:1;grid-row:2;position:sticky;top:0;height:100vh !important;display:flex;align-items:center;justify-content:center;background:none !important;transition:none}.dt.dt-salon .dt-hero img{width:auto;max-width:40vw;height:auto;max-height:78vh;box-shadow:0 30px 60px rgba(0,0,0,.25)}.dt.dt-salon .dt-views{grid-column:1;grid-row:3;justify-content:center;margin-top:-84px;position:relative;z-index:2}.dt.dt-salon .dt-body{grid-column:2;grid-row:2 / span 2;margin:0;max-width:640px;padding:110px 60px 110px 16px}.salon-fly{position:fixed;z-index:9999;object-fit:cover;pointer-events:none;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:left .8s cubic-bezier(.2,.7,.2,1),top .8s cubic-bezier(.2,.7,.2,1),width .8s cubic-bezier(.2,.7,.2,1),height .8s cubic-bezier(.2,.7,.2,1),box-shadow .8s,opacity .3s}.salon-tip{position:fixed;z-index:60;pointer-events:none;background:#2a1c15;color:#f8f3ea;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:7px 12px;border-radius:20px;opacity:0;transition:opacity .2s;transform:translate(14px,-50%);white-space:nowrap}}';
   var stl = document.createElement('style'); stl.textContent = css; document.head.appendChild(stl);
   var box = document.createElement('div'); box.className = 'salon'; box.setAttribute('aria-hidden', 'true');
   var st = document.createElement('div'); st.className = 'salon-st'; box.appendChild(st);
   var bg = document.createElement('img'); bg.className = 'bg'; bg.alt = ''; bg.src = BG; st.appendChild(bg);
   var ttl = document.createElement('h3'); ttl.className = 'salon-t display'; box.appendChild(ttl);
+  var bar = document.createElement('div'); bar.className = 'salon-bar'; box.appendChild(bar);
   var hint = document.createElement('p'); hint.className = 'salon-h'; box.appendChild(hint);
   var cred = document.createElement('p'); cred.className = 'salon-c'; box.appendChild(cred);
   var tip = document.createElement('div'); tip.className = 'salon-tip'; document.body.appendChild(tip);
@@ -25,9 +28,20 @@
   function texts(){
     var l = lg().slice(0, 2);
     ttl.textContent = l === 'zh' ? tt('Peintures') + '与' + tt('Dessins') : tt('Peintures') + ' & ' + tt('Dessins').toLowerCase();
+    bar.innerHTML = ''; var b0 = document.createElement('button'); b0.type = 'button'; b0.className = 'on'; b0.textContent = ttl.textContent; bar.appendChild(b0);
+    (window.HYP_CATS || []).forEach(function(c){ if(c.id === 'peinture' || c.id === 'dessin') return; var b = document.createElement('button'); b.type = 'button'; b.textContent = tt(c.label); b.addEventListener('click', function(){ list(c.id); }); bar.appendChild(b); });
+    bar.appendChild(document.createElement('i')); var bl = document.createElement('button'); bl.type = 'button'; bl.textContent = l === 'zh' ? '列表' : l === 'en' ? 'List' : 'Liste'; bl.addEventListener('click', function(){ list('peinture'); }); bar.appendChild(bl);
+    back.textContent = l === 'zh' ? '油画展厅' : l === 'en' ? 'Salon view' : 'Vue salon';
     hint.textContent = l === 'zh' ? '点击作品查看' : l === 'en' ? 'Click a work to open it' : 'Cliquez une œuvre pour l\'ouvrir';
     cred.innerHTML = (l === 'zh' ? '背景：' : l === 'en' ? 'Background: ' : 'Fond : ') + 'David Teniers le Jeune, L\'archiduc Léopold-Guillaume dans sa galerie de peintures à Bruxelles, 1653 · ' + (l === 'zh' ? '公有领域' : l === 'en' ? 'public domain' : 'domaine public') + ', via <a href="https://commons.wikimedia.org/wiki/File:David_Teniers_II_-_Archduke_Leopold_Wilhelm_and_the_artist_in_the_archducal_picture_gallery_in_Brussels_(1653).jpg" target="_blank" rel="noopener">Wikimedia Commons</a>';
   }
+  var gt = window.__galTab, lastExt = 0, back = document.createElement('button'); back.type = 'button'; back.className = 'salon-back';
+  var hd2 = sec.querySelector('.gallery-head h2'); if(hd2) hd2.appendChild(back);
+  function mode(on){ sec.classList.toggle('salon-on', on); sec.classList.toggle('salon-off', !on); if(on){ fit(); } }
+  function list(c){ mode(false); if(gt) gt(c); try{ window.scrollTo(0, 0); }catch(e){} }
+  back.addEventListener('click', function(){ mode(true); try{ window.scrollTo(0, 0); }catch(e){} });
+  if(gt) window.__galTab = function(c){ lastExt = Date.now(); mode(false); return gt.apply(this, arguments); };
+  try{ new MutationObserver(function(){ if(!sec.classList.contains('pg-off') && Date.now() - lastExt > 1200 && !sec.__vis){ mode(true); } sec.__vis = !sec.classList.contains('pg-off'); }).observe(sec, {attributes:true, attributeFilter:['class']}); }catch(e){}
   texts(); try{ new MutationObserver(texts).observe(document.documentElement, {attributes:true, attributeFilter:['data-lang', 'lang']}); }catch(e){}
   function find(t){ var a = window.HYP_ITEMS; for(var i = 0; i < a.length; i++) if(a[i].title === t[0] && a[i].cat === t[1] && a[i].imgs) return a[i]; return null; }
   function thumb(u){ return 'img/s/' + u.slice(4).replace(/\.\w+$/, '') + '-480.webp'; }
@@ -37,6 +51,30 @@
     var g = (sx * dy2 - dx2 * sy) / d, hh = (dx1 * sy - sx * dy1) / d, a = x1 - x0 + g * x1, b = x3 - x0 + hh * x3, c = x0, e = y1 - y0 + g * y1, f = y3 - y0 + hh * y3, i = y0;
     return 'matrix3d(' + [a / w, e / w, 0, g / w, b / h, f / h, 0, hh / h, 0, 0, 1, 0, c, i, 0, 1].join(',') + ')';
   }
+  var dt = document.getElementById('dt'), cur = null;
+  function target(ar){ var w = Math.min(innerWidth * .4, innerHeight * .78 * ar), h = w / ar; return {left: innerWidth * .23 - w / 2, top: innerHeight / 2 - h / 2, width: w, height: h}; }
+  function put(el, r){ el.style.left = r.left + 'px'; el.style.top = r.top + 'px'; el.style.width = r.width + 'px'; el.style.height = r.height + 'px'; }
+  function still(){ return window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; }
+  function openW(it, im, ar, src){
+    if(!dt || !window.HYP_OPEN){ return; }
+    if(gt) gt(it.cat); dt.classList.add('dt-salon'); window.HYP_OPEN(it);
+    var hero = dt.querySelector('.dt-hero img'); if(!hero){ dt.classList.remove('dt-salon'); return; }
+    cur = {it: it, im: im, ar: ar, src: src};
+    if(still()) return;
+    hero.style.visibility = 'hidden'; var f = document.createElement('img'); f.className = 'salon-fly'; f.alt = ''; f.src = src; put(f, im.getBoundingClientRect()); document.body.appendChild(f); im.style.visibility = 'hidden';
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ put(f, target(ar)); f.style.boxShadow = '0 30px 60px rgba(0,0,0,.25)'; }); });
+    setTimeout(function(){ hero.style.visibility = ''; im.style.visibility = ''; f.style.opacity = 0; setTimeout(function(){ f.remove(); }, 320); }, 860);
+  }
+  if(dt) try{ new MutationObserver(function(){
+    if(dt.classList.contains('open') || !dt.classList.contains('dt-salon')) return;
+    var c = cur, hero = dt.querySelector('.dt-hero img'); cur = null;
+    if(c && hero && !sec.classList.contains('pg-off') && sec.classList.contains('salon-on') && (hero.getAttribute('src') || '').indexOf(c.it.imgs[0]) >= 0 && !still()){
+      var f = document.createElement('img'); f.className = 'salon-fly'; f.alt = ''; f.src = c.src; put(f, target(c.ar)); document.body.appendChild(f); c.im.style.visibility = 'hidden';
+      requestAnimationFrame(function(){ requestAnimationFrame(function(){ put(f, c.im.getBoundingClientRect()); }); });
+      setTimeout(function(){ c.im.style.visibility = ''; f.remove(); }, 840);
+    }
+    setTimeout(function(){ if(!dt.classList.contains('open')) dt.classList.remove('dt-salon'); }, 600);
+  }).observe(dt, {attributes:true, attributeFilter:['class']}); }catch(e){}
   SL.forEach(function(o){
     if(o[0] === 'o'){ var oc = document.createElement('div'); oc.style.cssText = 'position:absolute;overflow:hidden;pointer-events:none;left:' + o[1] + 'px;top:' + o[2] + 'px;width:' + (o[3] - o[1]) + 'px;height:' + (o[4] - o[2]) + 'px'; var oi = document.createElement('img'); oi.alt = ''; oi.src = BG; oi.style.cssText = 'position:absolute;max-width:none;width:' + W + 'px;height:' + HH + 'px;left:' + (-o[1]) + 'px;top:' + (-o[2]) + 'px'; if(typeof o[5] === 'string'){ oc.style.clipPath = o[5]; oc.style.webkitClipPath = o[5]; } else if(o[5]) oc.style.borderRadius = '50% 50% 0 0 / 100% 100% 0 0'; oc.appendChild(oi); st.appendChild(oc); return; }
     if(o[0] === 'm'){ var mc = document.createElement('div'); mc.style.cssText = 'position:absolute;overflow:hidden;pointer-events:none;left:' + o[1] + 'px;top:' + o[2] + 'px;width:' + o[3] + 'px;height:' + o[4] + 'px;transform:scale(' + (o[7] ? -1 : 1) + ',' + (o[8] ? -1 : 1) + ')'; var mi = document.createElement('img'); mi.alt = ''; mi.src = BG; mi.style.cssText = 'position:absolute;max-width:none;width:' + W + 'px;height:' + HH + 'px;left:' + (-o[5]) + 'px;top:' + (-o[6]) + 'px'; mc.appendChild(mi); st.appendChild(mc); return; }
@@ -51,16 +89,16 @@
       else { var bw = (w - h * iar) / 2 + 1; b.style.top = 0; b.style.height = h + 'px'; b.style.width = bw + 'px'; b.style[side ? 'right' : 'left'] = 0; bi.style.top = 0; bi.style.height = h + 'px'; bi.style.width = (bw * 50) + 'px'; bi.style[side ? 'right' : 'left'] = 0; }
       b.appendChild(bi); d.appendChild(b); }); }
     d.appendChild(im); st.appendChild(d);
-    d.addEventListener('click', function(){ tip.style.opacity = 0; if(window.__galTab) window.__galTab(it.cat); if(window.HYP_OPEN) window.HYP_OPEN(it); });
+    d.addEventListener('click', function(){ tip.style.opacity = 0; openW(it, im, ar, src); });
     d.addEventListener('mousemove', function(e){ tip.textContent = tt(it.title); tip.style.left = e.clientX + 'px'; tip.style.top = e.clientY + 'px'; tip.style.opacity = 1; });
     d.addEventListener('mouseleave', function(){ tip.style.opacity = 0; });
   });
   function fit(){
     var hd = document.querySelector('.topbar, header'), top = hd ? hd.getBoundingClientRect().height : 0;
-    var w = box.clientWidth || innerWidth, h = Math.max(420, Math.min(innerHeight - top, w * HH / W));
+    var w = box.clientWidth || innerWidth, h = Math.max(420, innerHeight - top);
     box.style.height = (h + top) + 'px'; var k = Math.min(w / W, h / HH);
-    st.style.transform = 'translate(' + ((w - W * k) / 2) + 'px,' + (top + (h - HH * k) / 2) + 'px) scale(' + k + ')'; ttl.style.top = (top + 18) + 'px';
+    st.style.transform = 'translate(' + ((w - W * k) / 2) + 'px,' + (top + (h - HH * k) / 2) + 'px) scale(' + k + ')'; ttl.style.top = (top + 18) + 'px'; bar.style.top = (top + 22) + 'px';
   }
-  fit(); addEventListener('resize', fit); setTimeout(fit, 600);
+  mode(true); addEventListener('resize', fit); setTimeout(fit, 600);
   setTimeout(function(){ hint.style.opacity = 0; }, 9000);
 })();
