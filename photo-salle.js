@@ -172,7 +172,7 @@ cv.addEventListener('pointermove',function(e){if(dn){var dx=e.clientX-dn[0],dy=e
 cv.addEventListener('pointerup',function(e){cv.classList.remove('g');if(dn&&mv<=4){var h=hit(e);if(h){var ud=h.object.userData;if(COR){if(h.object===fl){corr(h.point.x);}else if(ud.txt){zoomT(ud);}else if(ud.o){goTo(list.indexOf(h.object));}else if(ud.wl&&ud.wl.L>2*LZ+.1){flat(ud.wl,h.point.x);}else corr();}else if(h.object===fl){tp=new T.Vector3(h.point.x,1.6,h.point.z);clamp(tp);ty=tpi=null;cap.classList.remove('on');}else if(ud.txt)zoomT(ud);else goTo(list.indexOf(h.object));}}dn=null;hide();});
 function walk(f,s){tp=ty=tpi=null;pos.x+=-Math.sin(yaw)*f+Math.cos(yaw)*s;pos.z+=-Math.cos(yaw)*f-Math.sin(yaw)*s;clamp(pos);hide();}
 var vf=0,vyaw=0,vs=0,tpx=null;
-cv.addEventListener('wheel',function(e){e.preventDefault();hide();var m=e.deltaMode?30:1;if(COR&&FV&&tp){ZD=Math.abs(tp.z-FV.a[1]);PY=tp.y;pos.x=pos.x+(tp.x-pos.x)*.0;tpx=tp.x;tp=null;cap.classList.remove('on');cur=-1;}if(COR&&e.ctrlKey&&FV){ZD=Math.max(.45,Math.min(2*LZ-.5,ZD*Math.exp(e.deltaY*m*.012)));if(ZD>2*LZ-.6)PY=1.6;ty=Math.atan2(FV.n[0],FV.n[1]);tpi=0;return;}if(COR&&FV&&ZD<2*LZ-.6){ty=Math.atan2(FV.n[0],FV.n[1]);tpi=0;PY=Math.max(.35,Math.min(HT-.35,PY-e.deltaY*m*.0011*ZD));vf+=e.deltaX*m*.014*ZD/3.7;return;}if(COR){tp=null;tpi=FV?0:-.02;ty=FV?Math.atan2(FV.n[0],FV.n[1]):AX;var dd=Math.abs(e.deltaY)>Math.abs(e.deltaX)?e.deltaY:e.deltaX;vf+=(FV?dd:(Math.abs(e.deltaY)>Math.abs(e.deltaX)?-e.deltaY:e.deltaX))*m*.014;return;}tp=ty=tpi=null;
+cv.addEventListener('wheel',function(e){e.preventDefault();hide();var m=e.deltaMode?30:1;if(COR&&FV&&tp){ZD=Math.abs(tp.z-FV.a[1]);PY=tp.y;pos.x=pos.x+(tp.x-pos.x)*.0;tpx=tp.x;tp=null;cap.classList.remove('on');cur=-1;}if(COR&&e.ctrlKey&&FV){ZD=Math.max(.45,Math.min(2*LZ-.5,ZD*Math.exp(e.deltaY*m*.012)));if(ZD>2*LZ-.6)PY=1.6;ty=Math.atan2(FV.n[0],FV.n[1]);tpi=0;return;}if(COR&&FV&&ZD<2*LZ-.6){ty=Math.atan2(FV.n[0],FV.n[1]);tpi=0;PY=Math.max(.35,Math.min(HT-.35,PY-e.deltaY*m*.0018*ZD));tpx=(tpx==null?pos.x:tpx)+FV.n[1]*e.deltaX*m*.0018*ZD;vf=0;return;}if(COR){tp=null;tpi=FV?0:-.02;ty=FV?Math.atan2(FV.n[0],FV.n[1]):AX;var dd=Math.abs(e.deltaY)>Math.abs(e.deltaX)?e.deltaY:e.deltaX;vf+=(FV?dd:(Math.abs(e.deltaY)>Math.abs(e.deltaX)?-e.deltaY:e.deltaX))*m*.014;return;}tp=ty=tpi=null;
   if(e.ctrlKey){vf+=-e.deltaY*m*.06;return;}
   vf+=-e.deltaY*m*.014;vyaw+=-e.deltaX*m*.0045;},{passive:false});
 cv.addEventListener('gesturestart',function(e){e.preventDefault();});cv.addEventListener('gesturechange',function(e){e.preventDefault();});
@@ -188,12 +188,12 @@ var last=performance.now();
   if(f){vf+=(f*4.2-vf)*Math.min(1,dt*8);if(!COR)tp=ty=tpi=null;hide();}
   if(t){vyaw+=(t*2.1-vyaw)*Math.min(1,dt*8);tp=ty=tpi=null;hide();}
   vf=Math.max(-7,Math.min(7,vf));vyaw=Math.max(-3.5,Math.min(3.5,vyaw));
-  if(COR){if(!tp){if(Math.abs(vf)>.003)pos.x+=(FV?FV.n[1]:1)*vf*dt;var zt=FV?FV.a[1]+FV.n[1]*ZD:0;pos.z+=(zt-pos.z)*(1-Math.exp(-dt*3));pos.y+=((FV?PY:1.6)-pos.y)*(1-Math.exp(-dt*3));if(tpx!=null){pos.x+=(tpx-pos.x)*(1-Math.exp(-dt*3));if(Math.abs(tpx-pos.x)<.01||Math.abs(vf)>.05)tpx=null;}clamp(pos);}}
+  if(COR){if(!tp){if(Math.abs(vf)>.003)pos.x+=(FV?FV.n[1]:1)*vf*dt;var zt=FV?FV.a[1]+FV.n[1]*ZD:0;var kq=1-Math.exp(-dt*(FV&&ZD<2*LZ-.6?16:4));pos.z+=(zt-pos.z)*kq;pos.y+=((FV?PY:1.6)-pos.y)*kq;if(tpx!=null){pos.x+=(tpx-pos.x)*kq;if(Math.abs(tpx-pos.x)<.002||Math.abs(vf)>.05)tpx=null;}clamp(pos);}}
   else if(!tp&&Math.abs(vf)>.003){var px=pos.x,pz=pos.z;pos.x+=-Math.sin(yaw)*vf*dt;pos.z+=-Math.cos(yaw)*vf*dt;clamp(pos);}
   if(ty===null&&!dn&&Math.abs(vyaw)>.002)yaw+=vyaw*dt;
   var dmp=Math.exp(-dt*5.5);if(!f)vf*=dmp;if(!t)vyaw*=dn?0:dmp;
   var e=1-Math.exp(-dt*1.7);
-  if(tp){var dd=pos.distanceTo(tp),stp=Math.min(dd,Math.max(.4,Math.min(3.2,dd*1.6))*dt);if(dd>1e-4)pos.addScaledVector(tp.clone().sub(pos).normalize(),stp);if(dd<.01&&ty===null)tp=null;}
+  if(tp){var dd=pos.distanceTo(tp),stp=Math.min(dd,Math.max(.6,Math.min(5,dd*3))*dt);if(dd>1e-4)pos.addScaledVector(tp.clone().sub(pos).normalize(),stp);if(dd<.01&&ty===null)tp=null;}
   if(ty!==null){var d=((ty-yaw+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;yaw+=d*e;}
   if(tpi!==null)pit+=(tpi-pit)*e;
   apply();R.render(S,cam);})(last);
