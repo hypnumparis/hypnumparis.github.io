@@ -47,9 +47,10 @@
   function mode(on){ sec.classList.toggle('salon-on', on); sec.classList.toggle('salon-off', !on); lock(); if(on){ fit(); } }
   function list(c){ mode(false); if(gt) gt(c); try{ window.scrollTo(0, 0); }catch(e){} }
   var psBusy = false;
+  function psKeep(v){ try{ if(v) sessionStorage.setItem('hyp-ps', '1'); else sessionStorage.removeItem('hyp-ps'); }catch(e){} }
   function addScript(src, ok, ko){ var e = document.createElement('script'); e.src = src; e.onload = ok; e.onerror = ko; document.body.appendChild(e); }
   function openPhoto(){
-    function run(){ psBusy = false; var ok = false; try{ ok = window.__photoSalle && window.__photoSalle.open({salon: function(){ mode(true); }, list: list}); }catch(e){} if(!ok) list('photo'); }
+    function run(){ psBusy = false; var ok = false; try{ ok = window.__photoSalle && window.__photoSalle.open({salon: function(){ psKeep(0); mode(true); }, list: function(c){ psKeep(0); list(c); }}); }catch(e){} if(ok) psKeep(1); else { psKeep(0); list('photo'); } }
     function ko(){ psBusy = false; list('photo'); }
     if(window.__photoSalle) return run(); if(psBusy) return; psBusy = true;
     function step2(){ addScript('/photo-salle.js?v=1223b', run, ko); }
@@ -145,6 +146,7 @@
     function one(){ if(--n <= 0) end(); }
     [].forEach.call(ims, function(i){ if(i.complete) one(); else { i.addEventListener('load', one); i.addEventListener('error', one); } });
     setTimeout(end, 12000); })();
+  setTimeout(function(){ try{ if(sessionStorage.getItem('hyp-ps') === '1'){ if(!sec.classList.contains('pg-off')) openPhoto(); else psKeep(0); } }catch(e){} }, 60);
   mode(true); addEventListener('resize', fit); setTimeout(fit, 600); try{ new ResizeObserver(fit).observe(box); }catch(e){}
   setTimeout(function(){ hint.style.opacity = 0; }, 9000);
 })();
