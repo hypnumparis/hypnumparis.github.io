@@ -32,7 +32,7 @@
     var l = lg().slice(0, 2);
     ttl.textContent = l === 'zh' ? tt('Peintures') + '与' + tt('Dessins') : tt('Peintures') + ' & ' + tt('Dessins').toLowerCase();
     bar.innerHTML = ''; var b0 = document.createElement('button'); b0.type = 'button'; b0.className = 'on'; b0.textContent = ttl.textContent; bar.appendChild(b0);
-    (window.HYP_CATS || []).forEach(function(c){ if(c.id === 'peinture' || c.id === 'dessin') return; var b = document.createElement('button'); b.type = 'button'; b.textContent = tt(c.label); b.addEventListener('click', function(){ list(c.id); }); bar.appendChild(b); });
+    (window.HYP_CATS || []).forEach(function(c){ if(c.id === 'peinture' || c.id === 'dessin') return; var b = document.createElement('button'); b.type = 'button'; b.textContent = tt(c.label); b.addEventListener('click', function(){ if(c.id === 'photo') openPhoto(); else list(c.id); }); bar.appendChild(b); });
     bar.appendChild(document.createElement('i')); var bl = document.createElement('button'); bl.type = 'button'; bl.textContent = l === 'zh' ? '列表' : l === 'en' ? 'List' : 'Liste'; bl.addEventListener('click', function(){ list('peinture'); }); bar.appendChild(bl);
     ex.textContent = (l === 'zh' ? '退出' : l === 'en' ? 'Exit' : 'Quitter') + ' ✕';
     back.textContent = l === 'zh' ? '油画展厅' : l === 'en' ? 'Salon view' : 'Vue salon';
@@ -46,6 +46,15 @@
   function lock(){ document.documentElement.classList.toggle('salon-lock', sec.classList.contains('salon-on') && !sec.classList.contains('pg-off')); }
   function mode(on){ sec.classList.toggle('salon-on', on); sec.classList.toggle('salon-off', !on); lock(); if(on){ fit(); } }
   function list(c){ mode(false); if(gt) gt(c); try{ window.scrollTo(0, 0); }catch(e){} }
+  var psBusy = false;
+  function addScript(src, ok, ko){ var e = document.createElement('script'); e.src = src; e.onload = ok; e.onerror = ko; document.body.appendChild(e); }
+  function openPhoto(){
+    function run(){ psBusy = false; var ok = false; try{ ok = window.__photoSalle && window.__photoSalle.open({salon: function(){ mode(true); }, list: list}); }catch(e){} if(!ok) list('photo'); }
+    function ko(){ psBusy = false; list('photo'); }
+    if(window.__photoSalle) return run(); if(psBusy) return; psBusy = true;
+    function step2(){ addScript('/photo-salle.js?v=1223a', run, ko); }
+    if(window.THREE) step2(); else addScript('/vendor/three-r128.min.js', step2, ko);
+  }
   back.addEventListener('click', function(){ mode(true); try{ window.scrollTo(0, 0); }catch(e){} });
   if(gt) window.__galTab = function(c){ lastExt = Date.now(); mode(false); return gt.apply(this, arguments); };
   document.addEventListener('click', function(e){ var l = e.target.closest && e.target.closest('a[href$="#galerie"]'); if(l && !l.hasAttribute('data-tab') && !l.closest('.ap-strip') && l.id !== 'browseFlash') setTimeout(function(){ lastExt = 0; mode(true); }, 30); });
