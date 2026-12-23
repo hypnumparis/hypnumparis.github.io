@@ -52,7 +52,7 @@
     function run(){ psBusy = false; var ok = false; try{ ok = window.__photoSalle && window.__photoSalle.open({salon: function(){ mode(true); }, list: list}); }catch(e){} if(!ok) list('photo'); }
     function ko(){ psBusy = false; list('photo'); }
     if(window.__photoSalle) return run(); if(psBusy) return; psBusy = true;
-    function step2(){ addScript('/photo-salle.js?v=1223a', run, ko); }
+    function step2(){ addScript('/photo-salle.js?v=1223b', run, ko); }
     if(window.THREE) step2(); else addScript('/vendor/three-r128.min.js', step2, ko);
   }
   back.addEventListener('click', function(){ mode(true); try{ window.scrollTo(0, 0); }catch(e){} });
